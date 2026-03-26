@@ -1,20 +1,30 @@
+"use client";
 
-import SingleBoard , { Board } from "./single-board";   
+import SingleBoard from "./single-board";
+import { TaskItem, TaskStatus } from "./task-types";
 
-export default function ProjectsAreaTasksBoards() {
+export default function ProjectsAreaTasksBoards({
+  tasks,
+  onEditTask,
+  onDeleteTask,
+}: {
+  tasks: TaskItem[];
+  onEditTask: (taskId: string) => void;
+  onDeleteTask: (taskId: string) => void;
+}) {
+  const boards: TaskStatus[] = ["Yet To Start", "In Progress", "Completed"];
 
-    // 
-    const boards: Board[] = [  
-        {name: "Yet To Start", createdAt:  new Date(),  tasks: []},
-        {name: "In Progress", createdAt:  new Date(),  tasks: []},
-        {name: "Completed", createdAt:  new Date(),  tasks: []},
-     ]
-    return (
-        <div className="h-full rounded-2xl flex items-center mt-4 gap-3">
-
-            {boards.map((board) => (
-                <SingleBoard key={board.name} board={board} />
-            ))}
-        </div>
-    )
+  return (
+    <div className="h-full rounded-2xl flex items-center mt-4 gap-3">
+      {boards.map((boardName) => (
+        <SingleBoard
+          key={boardName}
+          boardName={boardName}
+          tasks={tasks.filter((task) => task.status === boardName)}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+        />
+      ))}
+    </div>
+  );
 }

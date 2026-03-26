@@ -2,7 +2,11 @@ import { Button } from "@/components/ui/button";
 import { MdOutlineSortByAlpha } from "react-icons/md";
 import SortingDropDowns from "@/app/components/drop-downs/sorting-drop-down";
 
-export default function ProjectsAreaHeader() {
+export default function ProjectsAreaHeader({
+  onAddTask,
+}: {
+  onAddTask: () => void;
+}) {
   return (
     <div className="flex justify-between items-center ">
       <div className=" flex gap-3 items-center ">
@@ -21,7 +25,10 @@ export default function ProjectsAreaHeader() {
           <SortingDropDowns />
         </div>
         {/* Button to add new tasks */}
-        <Button className="rounded-3xl px-4"> Add Task </Button>
+        <Button className="rounded-3xl px-4" onClick={onAddTask}>
+          {" "}
+          Add Task{" "}
+        </Button>
       </div>
     </div>
   );

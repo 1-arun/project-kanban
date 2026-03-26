@@ -1,14 +1,17 @@
 import SingleTask from "./single-task";
+import { TaskItem, TaskStatus } from "./task-types";
 
-export type Board = {
-  name: string;
-  createdAt: Date;
-  tasks: string[];
-};
-
-export default function SingleBoard({ board }: { board: Board }) {
-  // destructure the board prop
-  const { name: boardName, tasks } = board;
+export default function SingleBoard({
+  boardName,
+  tasks,
+  onEditTask,
+  onDeleteTask,
+}: {
+  boardName: TaskStatus;
+  tasks: TaskItem[];
+  onEditTask: (taskId: string) => void;
+  onDeleteTask: (taskId: string) => void;
+}) {
   // sorting the tasks number
   const numberTasks = tasks.length;
 
@@ -26,8 +29,18 @@ export default function SingleBoard({ board }: { board: Board }) {
       </div>
       {/* Task container */}
       <div className="mt-7 flex flex-col gap-3">
-        {[1, 2].map((index) => (
-          <SingleTask key={index} />
+        {tasks.length === 0 && (
+          <div className="rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">
+            No tasks yet
+          </div>
+        )}
+        {tasks.map((task) => (
+          <SingleTask
+            key={task.id}
+            task={task}
+            onEdit={() => onEditTask(task.id)}
+            onDelete={() => onDeleteTask(task.id)}
+          />
         ))}
       </div>
     </div>

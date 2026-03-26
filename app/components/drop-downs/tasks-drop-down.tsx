@@ -20,34 +20,47 @@ type MenuItem = {
   separator?: undefined;
 };
 
-
-export default function TasksDropDown() {
-    const menuItems: MenuItem[] = [ 
-        {icon: <FaRegEdit />, label: "Edit Task" }, 
-        {icon: <MdOfflineBolt className="text-lg" />, label: "Delete Task",  className: "text-red-600" }, 
-    ]
-    return (
-        <div>
-            <DropdownMenu>
-                {/* Trigger drop down which is the more icon */}
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="h-8 w-8 p-0 " >
-                    <MoreHorizontal  className="h-4 w-4"/>
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className=" poppins"   >
-                    {menuItems.map((item, index) => 
-                        item.separator ? (
-                            <DropdownMenuSeparator key={index} className="my-1" />
-                        ) : (
-                             
-                        <DropdownMenuItem key={index} className={`${item.className} flex items-center gap-1 p-[10x]`}>
-                            {item.icon}
-                            <span>{item.label}</span>
-                        </DropdownMenuItem>
-                    ))}
-                </DropdownMenuContent>
-            </DropdownMenu>
-        </div>
-    )
+export default function TasksDropDown({
+  onEdit,
+  onDelete,
+}: {
+  onEdit: () => void;
+  onDelete: () => void;
+}) {
+  const menuItems: MenuItem[] = [
+    { icon: <FaRegEdit />, label: "Edit Task" },
+    {
+      icon: <MdOfflineBolt className="text-lg" />,
+      label: "Delete Task",
+      className: "text-red-600",
+    },
+  ];
+  return (
+    <div>
+      <DropdownMenu>
+        {/* Trigger drop down which is the more icon */}
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="h-8 w-8 p-0 ">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className=" poppins">
+          {menuItems.map((item, index) =>
+            item.separator ? (
+              <DropdownMenuSeparator key={index} className="my-1" />
+            ) : (
+              <DropdownMenuItem
+                key={index}
+                className={`${item.className} flex items-center gap-1 p-[10x]`}
+                onClick={item.label === "Edit Task" ? onEdit : onDelete}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </DropdownMenuItem>
+            ),
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
 }
